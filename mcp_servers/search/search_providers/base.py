@@ -31,6 +31,8 @@ class BaseSearchProvider:
 
     name: str = ""
     env_key: str = ""
+    # 可选：设置后，该环境变量为真值时 provider 可在无 API key 时启用
+    keyless_env_flag: str = ""
     supports_images: bool = False  # 是否支持图片搜索
     supports_time_range: bool = False  # 是否支持时间范围筛选
 

@@ -10,6 +10,7 @@
 - Zhipu (智谱AI)
 - Bocha (博查)
 - Shuyan (数眼)
+- You.com (可选，支持无 key 模式)
 
 注: qveris 是工具搜索API，不是网页搜索引擎，未包含在内
 """
@@ -48,6 +49,7 @@ class SearchProviderEnum(Enum):
     ZHIPU = "zhipu"  # 智谱AI
     BOCHA = "bocha"  # 博查
     SHUYAN = "shuyan"  # 数眼
+    YOU = "you"  # you.com
 
 
 # 导出所有模块
@@ -59,6 +61,7 @@ from .brave_provider import BraveProvider
 from .zhipu_provider import ZhipuProvider
 from .bocha_provider import BochaProvider
 from .shuyan_provider import ShuyanProvider
+from .you_provider import YouProvider
 
 
 __all__ = [
@@ -73,4 +76,5 @@ __all__ = [
     "ZhipuProvider",
     "BochaProvider",
     "ShuyanProvider",
+    "YouProvider",
 ]

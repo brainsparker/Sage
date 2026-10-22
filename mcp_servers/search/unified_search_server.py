@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 统一搜索引擎服务
-支持多个搜索引擎：SerpApi, Serper, Tavily, Brave, Zhipu(智谱), Bocha(博查), Shuyan(数眼)
+支持多个搜索引擎：SerpApi, Serper, Tavily, Brave, Zhipu(智谱), Bocha(博查), Shuyan(数眼), You.com
 自动根据环境变量选择可用的搜索引擎
 """
 
@@ -22,6 +22,7 @@ from .search_providers import (
     ZhipuProvider,
     BochaProvider,
     ShuyanProvider,
+    YouProvider,
 )
 from .search_providers.base import BaseSearchProvider
 from sagents.v1.tool.mcp_tool_base import sage_mcp_tool
@@ -40,7 +41,15 @@ PROVIDER_CLASSES = {
     SearchProviderEnum.ZHIPU: ZhipuProvider,
     SearchProviderEnum.BOCHA: BochaProvider,
     SearchProviderEnum.SHUYAN: ShuyanProvider,
+    SearchProviderEnum.YOU: YouProvider,
 }
+
+
+def _is_keyless_enabled(provider_class) -> bool:
+    flag = getattr(provider_class, "keyless_env_flag", "")
+    if not flag:
+        return False
+    return os.environ.get(flag, "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def get_available_providers() -> List[BaseSearchProvider]:
@@ -48,9 +57,10 @@ def get_available_providers() -> List[BaseSearchProvider]:
     available_providers = []
     for provider_enum, provider_class in PROVIDER_CLASSES.items():
         api_key = os.environ.get(provider_class.env_key)
-        if api_key:
+        keyless = _is_keyless_enabled(provider_class)
+        if api_key or keyless:
             try:
-                provider_instance = provider_class(api_key)
+                provider_instance = provider_class(api_key or "")
                 available_providers.append(provider_instance)
                 logger.info(f"检测到可用搜索引擎: {provider_enum.value}")
             except Exception as e:
